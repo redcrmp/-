@@ -1,1 +1,56 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор Пикселя</title>
+    <style>
+        body { margin: 0; background: #222; color: white; font-family: sans-serif; overflow: hidden; }
+        #app { text-align: center; padding-top: 20%; }
+        #game-ui { display: none; }
+        #player { 
+            width: 50px; height: 50px; background: red; 
+            border: 3px solid black; position: absolute; left: 100px; top: 100px;
+            border-radius: 5px;
+        }
+        .controls { position: absolute; bottom: 20px; width: 100%; display: flex; justify-content: space-between; padding: 0 20px; box-sizing: border-box; }
+        #joystick { width: 100px; height: 100px; background: #444; border-radius: 50%; opacity: 0.7; }
+        #fire-btn { width: 80px; height: 80px; background: red; border-radius: 50%; border: none; color: white; font-weight: bold; }
+        #shop-btn { position: absolute; top: 10px; right: 10px; padding: 10px; background: gold; color: black; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="lobby">
+        <h1>Привет. Игра Симулятор Пикселя.</h1>
+        <button onclick="startGame()">Далее</button>
+    </div>
+
+    <div id="game-ui">
+        <div id="shop-btn" onclick="alert('Магазин: Скин Ниндзя - 300 VC')">МАГАЗ</div>
+        <div id="player"></div>
+        <div class="controls">
+            <div id="joystick"></div>
+            <button id="fire-btn" onclick="alert('Выстрел: -10 ХП')">ОГОНЬ</button>
+        </div>
+    </div>
+
+    <script>
+        function startGame() {
+            let agree = confirm("Правила: Всё что заработали/потратили не конфискуется. Согласны?");
+            if (agree) {
+                let nick = prompt("Создайте свой Nick:");
+                let pass = prompt("Придумайте пароль (6-16 цифр):");
+                if (nick && pass.length >= 6) {
+                    document.getElementById('lobby').style.display = 'none';
+                    document.getElementById('game-ui').style.display = 'block';
+                    alert("Добро пожаловать, " + nick + "!");
+                } else {
+                    alert("Ошибка: Пароль должен быть от 6 цифр!");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
